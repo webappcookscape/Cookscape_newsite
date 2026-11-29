@@ -542,11 +542,8 @@ export const sendQuote = async (req, res) => {
 export const getHealth = (req, res) => {
   res.status(200).json({
     status: 'ok',
-    port: process.env.PORT || 5005,
-    smtpUser: process.env.SMTP_USER || null,
-    receiverEmail: process.env.RECEIVER_EMAIL || 'mail.cookscape.leads@gmail.com',
-    quoteReceiverEmail: process.env.QUOTE_RECEIVER_EMAIL || 'mail.cookscape.leads@gmail.com',
-    careersEmail: process.env.CAREERS_RECEIVER_EMAIL || 'es.cookscape@gmail.com',
+    uptime: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
   });
 };
 

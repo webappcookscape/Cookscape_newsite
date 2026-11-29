@@ -83,7 +83,8 @@ function AppContent() {
         <Route path="/portfolio" element={<Gallery />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/rename-gallery" element={<ImageNamer />} />
+        {/* Development utility only: disabled on production builds */}
+        {import.meta.env.DEV && <Route path="/rename-gallery" element={<ImageNamer />} />}
         <Route path="/get-quote" element={<GetQuote />} />
         <Route path="/quote" element={<GetQuote />} />
         <Route path="/thank-you" element={<ThankYou />} />
