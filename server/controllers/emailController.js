@@ -286,8 +286,7 @@ export const sendEmail = async (req, res) => {
   } catch (error) {
     console.error('Error sending email:', error);
     return res.status(500).json({
-      error: 'Failed to send email via SMTP.',
-      details: error.message,
+      error: 'Failed to send email. Please try again later.',
     });
   }
 };
@@ -530,8 +529,7 @@ export const sendQuote = async (req, res) => {
   } catch (error) {
     console.error('Error sending quote email:', error);
     return res.status(500).json({
-      error: 'Failed to send quote enquiry via SMTP.',
-      details: error.message,
+      error: 'Failed to send quote enquiry. Please try again later.',
     });
   }
 };
@@ -793,8 +791,7 @@ export const applyJob = async (req, res) => {
   } catch (error) {
     console.error('Error handling job application submission:', error);
     return res.status(500).json({
-      error: 'Failed to send application email. Please verify connection and try again.',
-      details: error.message,
+      error: 'Failed to send application email. Please try again later.',
     });
   }
 };
